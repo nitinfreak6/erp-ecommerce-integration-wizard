@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Leads\Pages\EditLead;
 use App\Filament\Resources\Leads\Pages\ListLeads;
 use App\Models\Lead;
 use App\Models\Platform;
@@ -113,6 +114,15 @@ class LeadExportTest extends TestCase
         $csv = base64_decode($download['content']);
         $this->assertStringContainsString('hot@acme.test', $csv);
         $this->assertStringNotContainsString('cold@acme.test', $csv);
+    }
+
+    public function test_the_campaign_shows_on_the_lead_list_and_edit_page(): void
+    {
+        $this->actingAs($this->admin());
+        $lead = $this->lead(['campaign' => 'shopify_cin7']);
+
+        Livewire::test(ListLeads::class)->assertTableColumnStateSet('campaign', 'shopify_cin7', $lead);
+        Livewire::test(EditLead::class, ['record' => $lead->id])->assertSchemaStateSet(['campaign' => 'shopify_cin7']);
     }
 
     public function test_selected_leads_can_be_exported_on_their_own(): void

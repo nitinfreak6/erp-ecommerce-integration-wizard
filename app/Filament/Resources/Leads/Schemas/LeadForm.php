@@ -22,6 +22,7 @@ class LeadForm
                 TextInput::make('email')->disabled(),
                 TextInput::make('company')->disabled(),
                 TextInput::make('job_title')->label('Role')->disabled(),
+                TextInput::make('campaign')->placeholder('None')->disabled(),
             ]),
 
             // What the visitor answered on the About you screen, in the same words. Shown only: a disabled field

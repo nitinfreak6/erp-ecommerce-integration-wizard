@@ -43,6 +43,7 @@ class LeadsTable
                 TextColumn::make('name')->searchable(['name', 'company'])
                     ->description(fn ($record) => $record->company),
                 TextColumn::make('email')->searchable()->copyable(),
+                TextColumn::make('campaign')->placeholder('None')->searchable()->sortable(),
                 TextColumn::make('temperature')->badge()
                     ->color(fn (?string $state) => match ($state) {
                         'hot' => 'danger',
